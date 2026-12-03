@@ -1,0 +1,372 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#12452b">
+<title>AgriHorizon Sénégal</title>
+<style>
+:root{--green:#12452b;--green2:#237447;--light:#eaf5ec;--gold:#d6ad55;--white:#fff;--text:#26352b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f8f5;color:var(--text);line-height:1.55}
+header{background:white;position:sticky;top:0;z-index:10;box-shadow:0 2px 12px #0001}
+.nav{max-width:1100px;margin:auto;padding:12px 16px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:21px;font-weight:bold;color:var(--green)}
+.logo span{font-size:28px}
+.menu{border:0;background:var(--light);padding:9px 13px;border-radius:8px;font-size:21px;color:var(--green)}
+nav{display:none;position:absolute;top:62px;left:0;right:0;background:white;padding:15px;box-shadow:0 8px 12px #0001}
+nav.open{display:grid;gap:12px}
+nav a{color:var(--green);text-decoration:none;font-weight:bold;padding:5px}
+main{max-width:1050px;margin:auto;padding:16px}
+.hero{background:linear-gradient(130deg,#103d27,#28794a);color:white;border-radius:20px;padding:35px 23px;margin:10px 0 20px}
+.hero h1{font-size:34px;line-height:1.15;margin:12px 0}
+.hero p{color:#e3f0e6}
+.eyebrow{color:#f0d998;font-size:12px;font-weight:bold;letter-spacing:2px}
+.btn{display:inline-block;border:0;border-radius:9px;padding:12px 16px;background:var(--green);color:white;font-weight:bold;cursor:pointer;text-decoration:none;margin:4px 3px}
+.btn.gold{background:var(--gold);color:#183521}
+.btn.light{background:white;color:var(--green)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+section{margin:20px 0;background:white;padding:20px;border-radius:15px;box-shadow:0 4px 16px #153c2310}
+h2{color:var(--green);margin-top:0}
+h3{color:var(--green)}
+.small{font-size:13px;color:#657168}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.tile{background:var(--light);border-radius:12px;padding:15px}
+.tile strong{display:block;font-size:22px;color:var(--green)}
+input,select,textarea{width:100%;padding:12px;margin:6px 0 12px;border:1px solid #d6e0d7;border-radius:8px;font-size:15px;background:white}
+label{font-weight:bold;font-size:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>*{flex:1;min-width:130px}
+.module{border:1px solid #e0e9e1;border-radius:12px;margin:10px 0;overflow:hidden}
+.module-head{padding:14px;background:var(--light);display:flex;justify-content:space-between;gap:10px;align-items:center}
+.module-head button{border:0;background:var(--green);color:white;border-radius:7px;padding:8px 10px}
+.lesson-list{padding:12px}
+.lesson{padding:10px;border-bottom:1px solid #edf0ed}
+.lesson button{float:right}
+.badge{font-size:11px;background:#dcefe0;color:var(--green);padding:4px 7px;border-radius:20px}
+.hidden{display:none!important}
+.answer{display:block;padding:11px;border:1px solid #dce6dd;border-radius:8px;margin:8px 0;cursor:pointer}
+.answer:has(input:checked){background:var(--light);border-color:var(--green)}
+.progress{height:12px;background:#e7eee8;border-radius:20px;overflow:hidden}
+.progress div{height:100%;background:var(--green2);width:0}
+.weather-card{background:var(--light);padding:13px;border-radius:10px}
+footer{text-align:center;background:#0c2d1b;color:#e5eee7;padding:22px;margin-top:25px}
+#message{padding:10px;border-radius:8px;background:#fff4d7;margin:10px 0}
+@media(min-width:760px){
+.menu{display:none}
+nav{display:flex!important;position:static;padding:0;box-shadow:none;gap:12px}
+nav a{font-size:13px}
+.grid{grid-template-columns:repeat(4,1fr)}
+.hero{padding:55px}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="nav">
+  <div class="logo"><span>🌳</span> AgriHorizon</div>
+  <button class="menu" id="menuBtn">☰</button>
+  <nav id="nav">
+   <a href="#accueil">Accueil</a>
+   <a href="#tableau">Mon espace</a>
+   <a href="#meteo">Météo</a>
+   <a href="#formations">Formations</a>
+   <a href="#conseils">Conseils</a>
+   <a href="#compte">Compte</a>
+  </nav>
+ </div>
+</header>
+
+<main>
+<div class="hero" id="accueil">
+ <div class="eyebrow">PLATEFORME D'APPRENTISSAGE AGRICOLE</div>
+ <h1>L'agriculture sénégalaise à portée de main.</h1>
+ <p>Apprendre, cultiver, innover et construire ensemble une agriculture durable au Sénégal.</p>
+ <a class="btn gold" href="#formations">Découvrir les formations</a>
+ <a class="btn light" href="#compte">Créer un compte</a>
+</div>
+
+<section id="tableau">
+ <h2>📊 Mon espace apprenant</h2>
+ <p id="welcome">Bienvenue sur AgriHorizon ! Connecte-toi pour suivre ta progression.</p>
+ <div class="grid">
+  <div class="tile"><strong>23</strong><span>Modules</span></div>
+  <div class="tile"><strong>100</strong><span>Leçons</span></div>
+  <div class="tile"><strong id="completed">0</strong><span>Leçons terminées</span></div>
+  <div class="tile"><strong id="percent">0%</strong><span>Progression</span></div>
+ </div>
+ <p class="small">Progression personnelle enregistrée sur cet appareil.</p>
+ <div class="progress"><div id="progressBar"></div></div>
+</section>
+
+<section id="compte">
+ <h2>👤 Compte utilisateur</h2>
+ <div id="accountStatus">Tu n'es pas connecté.</div>
+ <div id="registerBox">
+  <h3>Créer un compte</h3>
+  <label>Prénom</label><input id="firstName" placeholder="Ton prénom">
+  <label>Nom</label><input id="lastName" placeholder="Ton nom">
+  <label>Email</label><input id="email" type="email" placeholder="exemple@email.com">
+  <label>Mot de passe</label><input id="password" type="password" minlength="8" placeholder="8 caractères minimum">
+  <label>Confirmer le mot de passe</label><input id="confirmPassword" type="password" placeholder="Confirmer le mot de passe">
+  <button class="btn" onclick="register()">Créer mon compte</button>
+  <p class="small">Prototype local : les données restent sur cet appareil. Ne saisis pas de mot de passe réel.</p>
+  <hr>
+  <h3>Déjà inscrit sur cet appareil ?</h3>
+  <input id="loginEmail" type="email" placeholder="Ton email">
+  <input id="loginPassword" type="password" placeholder="Ton mot de passe">
+  <button class="btn" onclick="login()">Se connecter</button>
+ </div>
+ <button class="btn hidden" id="logoutBtn" onclick="logout()">Se déconnecter</button>
+</section>
+
+<section id="meteo">
+ <h2>🌦️ Météo des 14 régions du Sénégal</h2>
+ <p class="small">Température actuelle en °C et heure GMT. Les données météo nécessitent une connexion Internet.</p>
+ <p id="clock"></p>
+ <div class="row">
+  <select id="regionSelect">
+   <option value="Dakar">Dakar</option><option value="Diourbel">Diourbel</option>
+   <option value="Fatick">Fatick</option><option value="Kaffrine">Kaffrine</option>
+   <option value="Kaolack">Kaolack</option><option value="Kédougou">Kédougou</option>
+   <option value="Kolda">Kolda</option><option value="Louga">Louga</option>
+   <option value="Matam">Matam</option><option value="Saint-Louis">Saint-Louis</option>
+   <option value="Sédhiou">Sédhiou</option><option value="Tambacounda">Tambacounda</option>
+   <option value="Thiès">Thiès</option><option value="Ziguinchor">Ziguinchor</option>
+  </select>
+  <button class="btn" onclick="getWeather()">Voir la météo</button>
+ </div>
+ <div id="weatherResult" class="weather-card">Choisis une région pour consulter la météo.</div>
+ <div class="grid" id="weatherGrid" style="margin-top:12px"></div>
+</section>
+
+<section id="formations">
+ <h2>📚 Nos 23 modules de formation</h2>
+ <p>100 leçons au total. Ouvre un module pour découvrir ses leçons et faire les quiz.</p>
+ <input id="moduleSearch" placeholder="Rechercher un module..." oninput="renderModules()">
+ <div id="moduleList"></div>
+</section>
+
+<section id="lessonArea" class="hidden">
+ <h2 id="lessonTitle">Leçon</h2>
+ <div id="lessonContent"></div>
+ <div id="lessonQuiz"></div>
+ <button class="btn hidden" id="completeLessonBtn" onclick="completeLesson()">Valider la leçon</button>
+ <button class="btn light" onclick="closeLesson()">Fermer la leçon</button>
+</section>
+
+<section id="exam">
+ <h2>📝 Évaluation finale</h2>
+ <p>L'examen final comporte 10 questions. Il faut obtenir au moins 50 % pour valider cette évaluation.</p>
+ <button class="btn" onclick="startExam()">Commencer l'examen</button>
+ <div id="examArea" class="hidden"></div>
+ <div id="examResult"></div>
+</section>
+
+<section id="certificate">
+ <h2>🎓 Attestation de formation</h2>
+ <p id="certificateMessage">Valide tes leçons et réussis l'examen final avec au moins 50 % pour débloquer ton attestation de démonstration.</p>
+ <div id="certificateArea"></div>
+</section>
+
+<section id="conseils">
+ <h2>🌱 Conseils et accompagnement</h2>
+ <div class="grid">
+  <div class="tile"><h3>Production végétale</h3><p>Observe régulièrement tes cultures, prépare le sol et choisis des semences adaptées à ta zone.</p></div>
+  <div class="tile"><h3>Gestion de l'eau</h3><p>Arrose selon les besoins des plantes et privilégie les méthodes économes en eau.</p></div>
+  <div class="tile"><h3>Élevage</h3><p>Assure une alimentation adaptée, une eau propre et un suivi sanitaire régulier.</p></div>
+  <div class="tile"><h3>Protection des cultures</h3><p>Surveille les ravageurs et privilégie la prévention et les méthodes de lutte intégrée.</p></div>
+ </div>
+ <h3>Poser une question</h3>
+ <input id="questionName" placeholder="Ton nom">
+ <textarea id="questionText" rows="4" placeholder="Écris ta question ou ton besoin d'accompagnement..."></textarea>
+ <button class="btn" onclick="sendQuestion()">Envoyer ma question par email</button>
+ <p class="small">Le bouton ouvre ton application de messagerie. Il faut renseigner une adresse de contact officielle pour recevoir les demandes.</p>
+</section>
+</main>
+
+<footer>
+ <strong>AgriHorizon Sénégal</strong><br>
+ Cultivons ensemble un avenir vert.<br>
+ © <span id="year"></span> AgriHorizon
+</footer>
+
+<script>
+const regions = {
+"Dakar":[14.7167,-17.4677],"Diourbel":[14.65,-16.23],
+"Fatick":[14.34,-16.41],"Kaffrine":[14.1059,-15.5508],
+"Kaolack":[14.15,-16.07],"Kédougou":[12.56,-12.18],
+"Kolda":[12.89,-14.95],"Louga":[15.62,-16.22],
+"Matam":[15.66,-13.26],"Saint-Louis":[16.03,-16.5],
+"Sédhiou":[12.71,-15.56],"Tambacounda":[13.77,-13.67],
+"Thiès":[14.79,-16.93],"Ziguinchor":[12.56,-16.27]
+};
+
+const moduleNames = [
+"Introduction à l'agriculture","Agronomie générale","Production végétale",
+"Préparation et gestion du sol","Semences et pépinières","Maraîchage",
+"Arboriculture fruitière","Irrigation et gestion de l'eau",
+"Fertilisation des cultures","Protection phytosanitaire",
+"Agroécologie et agriculture durable","Élevage des bovins",
+"Élevage des ovins et caprins","Aviculture","Santé et hygiène animale",
+"Alimentation animale","Récolte et conservation","Transformation agroalimentaire",
+"Commercialisation des produits agricoles","Entrepreneuriat agricole",
+"Gestion d'une exploitation","Aménagement des espaces verts",
+"Changement climatique et agriculture"
+];
+
+const lessonTitles = [
+"Définition et principes","Matériel et techniques de base",
+"Bonnes pratiques et sécurité","Suivi et amélioration"
+];
+
+const lessonCounts = moduleNames.map((_,i)=>i<8?5:4);
+const lessons = [];
+let currentId = 0;
+moduleNames.forEach((name,index)=>{
+ let count=lessonCounts[index];
+ for(let j=0;j<count;j++){
+  currentId++;
+  lessons.push({
+   id:currentId,module:index,title:lessonTitles[j] || "Approfondissement",
+   subject:name
+  });
+ }
+});
+
+let currentLesson=null;
+let currentQuizCorrect=false;
+let user=null;
+let examPassed=localStorage.getItem("agri_exam_passed")==="yes";
+let examScore=localStorage.getItem("agri_exam_score");
+let completedLessons=JSON.parse(localStorage.getItem("agri_completed")||"[]");
+
+const quizBank=[
+ {q:"Pourquoi faut-il analyser le sol avant une culture ?",a:["Pour connaître ses caractéristiques","Pour changer la météo","Pour supprimer l'irrigation","Pour récolter immédiatement"],c:0},
+ {q:"Quel est le rôle principal des racines ?",a:["Produire les fleurs","Absorber l'eau et les éléments minéraux","Attirer les insectes","Fabriquer les graines"],c:1},
+ {q:"Quel geste permet d'économiser l'eau ?",a:["Laisser couler l'eau","Arroser en plein soleil systématiquement","Utiliser une irrigation adaptée","Inonder chaque parcelle"],c:2},
+ {q:"Pourquoi conserver les semences correctement ?",a:["Éviter leur dégradation","Les mouiller chaque jour","Les exposer à la pluie","Les mélanger avec le sol"],c:0},
+ {q:"Quel est l'intérêt du compost ?",a:["Saliniser le sol","Apporter de la matière organique","Supprimer toutes les plantes","Remplacer toute l'eau"],c:1},
+ {q:"Que faut-il faire face à un ravageur ?",a:["Identifier le problème avant d'agir","Pulvériser au hasard","Ignorer toute attaque","Récolter les plants malades"],c:0},
+ {q:"Une bonne hygiène en élevage aide à :",a:["Augmenter les maladies","Prévenir certaines maladies","Supprimer l'alimentation","Éviter l'eau"],c:1},
+ {q:"Pourquoi respecter les doses d'un produit agricole ?",a:["Pour éviter les risques et les mauvais usages","Pour doubler les coûts","Pour traiter sans protection","Pour rendre le produit plus fort"],c:0},
+ {q:"Que signifie la rotation des cultures ?",a:["Cultiver toujours la même plante","Alterner les cultures sur une parcelle","Ne jamais cultiver","Récolter sans semer"],c:1},
+ {q:"Quel élément est essentiel à la croissance des plantes ?",a:["L'eau, la lumière et les éléments nutritifs","Le plastique uniquement","Le sel en grande quantité","L'obscurité permanente"],c:0}
+];
+
+function updateClock(){
+ const now=new Date();
+ document.getElementById("clock").textContent="Date et heure GMT : "+new Intl.DateTimeFormat("fr-FR",{timeZone:"UTC",dateStyle:"full",timeStyle:"medium"}).format(now)+" (UTC)";
+}
+setInterval(updateClock,1000);updateClock();
+document.getElementById("year").textContent=new Date().getFullYear();
+
+document.getElementById("menuBtn").onclick=()=>document.getElementById("nav").classList.toggle("open");
+document.querySelectorAll("nav a").forEach(a=>a.onclick=()=>document.getElementById("nav").classList.remove("open"));
+
+function renderModules(){
+ const search=document.getElementById("moduleSearch").value.toLowerCase();
+ const container=document.getElementById("moduleList");
+ container.innerHTML="";
+ moduleNames.forEach((name,index)=>{
+  if(!name.toLowerCase().includes(search))return;
+  const items=lessons.filter(l=>l.module===index);
+  const done=items.filter(l=>completedLessons.includes(l.id)).length;
+  const box=document.createElement("div");box.className="module";
+  const head=document.createElement("div");head.className="module-head";
+  const title=document.createElement("div");
+  title.innerHTML="<strong>Module "+(index+1)+" : "+name+"</strong><br><span class='small'>"+done+"/"+items.length+" leçons terminées</span>";
+  const btn=document.createElement("button");btn.textContent="Voir les leçons";
+  btn.onclick=()=>{const list=box.querySelector(".lesson-list");list.classList.toggle("hidden");};
+  head.append(title,btn);box.append(head);
+  const list=document.createElement("div");list.className="lesson-list hidden";
+  items.forEach(lesson=>{
+   const line=document.createElement("div");line.className="lesson";
+   const label=document.createElement("span");
+   label.textContent="Leçon "+lesson.id+" — "+lesson.title;
+   const open=document.createElement("button");open.className="btn";open.textContent=completedLessons.includes(lesson.id)?"Revoir":"Ouvrir";
+   open.onclick=()=>openLesson(lesson);
+   line.append(label,open);list.append(line);
+  });
+  box.append(list);container.append(box);
+ });
+}
+renderModules();
+
+function openLesson(lesson){
+ currentLesson=lesson;currentQuizCorrect=false;
+ document.getElementById("lessonArea").classList.remove("hidden");
+ document.getElementById("lessonTitle").textContent="Leçon "+lesson.id+" — "+lesson.subject;
+ document.getElementById("lessonContent").innerHTML=`
+ <h3>${lesson.title}</h3>
+ <p><strong>Introduction</strong></p>
+ <p>Cette leçon présente les notions essentielles de ${lesson.subject.toLowerCase()}. La maîtrise de ces connaissances aide à mieux comprendre les pratiques agricoles et à prendre des décisions adaptées aux réalités des exploitations sénégalaises.</p>
+ <p><strong>Objectifs d'apprentissage</strong></p>
+ <ul>
+ <li>Comprendre les principes fondamentaux de ce domaine.</li>
+ <li>Identifier les outils et les bonnes pratiques.</li>
+ <li>Appliquer les connaissances dans une situation agricole concrète.</li>
+ </ul>
+ <p><strong>À retenir</strong></p>
+ <p>Une bonne pratique agricole repose sur l'observation, la planification, le respect des ressources naturelles et l'amélioration continue. Il est important d'adapter chaque intervention au climat, au sol, aux moyens disponibles et aux besoins de la production.</p>`;
+ const q=quizBank[(lesson.id-1)%quizBank.length];
+ document.getElementById("lessonQuiz").innerHTML="<h3>Quiz de la leçon</h3><p>"+q.q+"</p>"+q.a.map((a,i)=>`<label class="answer"><input type="radio" name="lessonAnswer" value="${i}"> ${a}</label>`).join("")+
+ '<button class="btn" onclick="checkLessonQuiz()">Vérifier ma réponse</button><p id="quizFeedback"></p>';
+ document.getElementById("completeLessonBtn").classList.add("hidden");
+ document.getElementById("lessonArea").scrollIntoView({behavior:"smooth"});
+}
+function checkLessonQuiz(){
+ const selected=document.querySelector('input[name="lessonAnswer"]:checked');
+ const feedback=document.getElementById("quizFeedback");
+ if(!selected){feedback.textContent="Choisis une réponse.";return;}
+ const q=quizBank[(currentLesson.id-1)%quizBank.length];
+ if(Number(selected.value)===q.c){
+  currentQuizCorrect=true;feedback.textContent="Bonne réponse ! Tu peux valider cette leçon.";
+  document.getElementById("completeLessonBtn").classList.remove("hidden");
+ }else{
+  currentQuizCorrect=false;feedback.textContent="Ce n'est pas la bonne réponse. Relis la leçon et réessaie.";
+  document.getElementById("completeLessonBtn").classList.add("hidden");
+ }
+}
+function completeLesson(){
+ if(!currentLesson||!currentQuizCorrect)return;
+ if(!completedLessons.includes(currentLesson.id))completedLessons.push(currentLesson.id);
+ localStorage.setItem("agri_completed",JSON.stringify(completedLessons));
+ updateProgress();renderModules();closeLesson();
+}
+function closeLesson(){document.getElementById("lessonArea").classList.add("hidden");}
+function updateProgress(){
+ const count=completedLessons.length;
+ const percent=Math.round(count/100*100);
+ document.getElementById("completed").textContent=count;
+ document.getElementById("percent").textContent=percent+"%";
+ document.getElementById("progressBar").style.width=percent+"%";
+}
+updateProgress();
+
+function register(){
+ const first=document.getElementById("firstName").value.trim();
+ const last=document.getElementById("lastName").value.trim();
+ const email=document.getElementById("email").value.trim().toLowerCase();
+ const pass=document.getElementById("password").value;
+ const confirm=document.getElementById("confirmPassword").value;
+ if(!first||!last||!email||!pass){alert("Remplis tous les champs.");return;}
+ if(pass.length<8){alert("Le mot de passe doit contenir au moins 8 caractères.");return;}
+ if(pass!==confirm){alert("Les mots de passe ne correspondent pas.");return;}
+ const accounts=JSON.parse(localStorage.getItem("agri_accounts")||"{}");
+ if(accounts[email]){alert("Un compte existe déjà sur cet appareil avec cet email.");return;}
+ accounts[email]={first,last,pass};
+ localStorage.setItem("agri_accounts",JSON.stringify(accounts));
+ user={first,last,email};localStorage.setItem("agri_session",JSON.stringify(user));
+ refreshAccount();alert("Compte de démonstration créé sur cet appareil.");
+}
+function login(){
+ const email=document.getElementById("loginEmail").value.trim().toLowerCase();
+ const pass=document.getElementById("loginPassword").value;
+ const accounts=JSON.parse(localStorage.getItem("agri_accounts")||"{}");
+ if(!accounts[email]||accounts[email].pass!==pass){alert("Email ou mot de passe incorrect.");return;}
+ user={...accounts[email],email};localStorage.setItem("agri_session",JSON.stringify(user));
+ refreshAccount();
+}
+fu
